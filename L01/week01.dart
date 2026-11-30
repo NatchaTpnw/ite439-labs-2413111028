@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: ณัฐชา ธรรมพานิชวงศ์  รหัสนักศึกษา: 2413111028
 // ============================================================
 //
 // วิธีทำ
@@ -32,8 +32,8 @@ void main() {
   print(nicknameLength(null)); // ควรได้ 0
   print(nicknameLength('Mint')); // ควรได้ 4
 
-  print('--- ข้อ 5 (Stretch) ---');
-  print(topThreeExpensive(products)); // ควรได้ [แล็ปท็อป, จอมอนิเตอร์, คีย์บอร์ด]
+ /* print('--- ข้อ 5 (Stretch) ---');
+  print(topThreeExpensive(products)); // ควรได้ [แล็ปท็อป, จอมอนิเตอร์, คีย์บอร์ด]*/
 }
 
 // ------------------------------------------------------------
@@ -45,7 +45,10 @@ void main() {
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
   // TODO: เขียนโค้ดตรงนี้
-  return '';
+  double result = weight / (height * height);
+
+  return result.toStringAsFixed(2);
+
 }
 
 // ------------------------------------------------------------
@@ -60,17 +63,20 @@ String bmi(double weight, double height) {
 // ------------------------------------------------------------
 String average(List<int> numbers) {
   // TODO
-  return '';
+  double avg = numbers.reduce((a, b) => a + b) / numbers.length;
+
+  return avg.toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
   // TODO
-  return 0;
+  return numbers.reduce((a,b) => a>b ? a : b );
 }
 
 int lowest(List<int> numbers) {
   // TODO
-  return 0;
+  
+  return numbers.reduce((a,b) => a<b ? a : b );
 }
 
 // ------------------------------------------------------------
@@ -89,10 +95,12 @@ const List<Map<String, dynamic>> students = [
   {'name': 'Beam', 'score': 80},
   {'name': 'Nut', 'score': 79},
 ];
+    
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
+ 
+  return list.where((student) => (student['score'] as int) >= 80).map((student) => student['name'] as String).toList();
 }
 
 // ------------------------------------------------------------
@@ -109,7 +117,7 @@ List<String> topStudentNames(List<Map<String, dynamic>> list) {
 // ------------------------------------------------------------
 int nicknameLength(String? nickname) {
   // TODO
-  return 0;
+  return nickname?.length??0;
 }
 
 // ------------------------------------------------------------
@@ -121,7 +129,7 @@ int nicknameLength(String? nickname) {
 //      ถ้าไม่อยากให้ list เดิมเปลี่ยน ให้ copy ก่อนด้วย [...products]
 //      ตัดเอา 3 ตัวแรกด้วย .take(3)
 // ------------------------------------------------------------
-const List<Map<String, dynamic>> products = [
+/*const List<Map<String, dynamic>> products = [
   {'name': 'เมาส์', 'price': 590},
   {'name': 'แล็ปท็อป', 'price': 32900},
   {'name': 'คีย์บอร์ด', 'price': 2490},
@@ -131,5 +139,5 @@ const List<Map<String, dynamic>> products = [
 
 List<String> topThreeExpensive(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
-}
+  return list.where((products) => (products['price'] as int) >= highest['price'] as int.take (3)).toList();
+}*/
