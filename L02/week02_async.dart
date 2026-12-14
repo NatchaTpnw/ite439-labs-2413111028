@@ -36,9 +36,9 @@ void main() async {
 // ------------------------------------------------------------
 Future<List<String>> fetchProductNames() async {
   // TODO ข้อ 4
-  return [];
+  await Future.delayed(const Duration(seconds: 2));
+  return['Mounse','Laptop','Keyboard'];
 }
-
 // ------------------------------------------------------------
 // ข้อ 5 — จัดการกรณีโหลดไม่สำเร็จด้วย try / catch  (เหมือน safeFetch() ในสไลด์)
 //
@@ -57,5 +57,15 @@ Future<List<String>> fetchProductNames() async {
 // ------------------------------------------------------------
 Future<String> safeFetch({required bool shouldFail}) async {
   // TODO ข้อ 5
-  return '';
+   try{
+    if(shouldFail){ //if(shouldFail == true)
+    throw Exception('เครือข่ายขัดข้อง');
+    }
+    final items = await fetchProductNames();
+    return 'โหลดสำเร็จ: ${items.length} รายการ';
+
+  }catch(e){
+    return 'โหลดไม่สำเร็จ';
+
+  }
 }
