@@ -9,16 +9,23 @@ ThemeData buildAppTheme() {
     scaffoldBackgroundColor: Colors.white,
 
     // TODO 1.1 พิมพ์ colorScheme (ชุดสีทั้งแอป) ใต้บรรทัดนี้
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-    ),
+    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
     // TODO 1.2 พิมพ์ inputDecorationTheme (หน้าตาช่องกรอก) ใต้บรรทัดนี้
-    inputDecorationTheme: InputDecoration(
+    inputDecorationTheme: InputDecorationTheme(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      enabledBorder: outlineInputBorder(
+      enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: AppColors.border, width: 1),
       ),
-    )
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: AppColors.primary, width: 2),
+      ),
+      hintStyle: AppText.hint,
+    ),
+
     // TODO 1.3 พิมพ์ธีมปุ่มทึบ + ปุ่มเส้นขอบ ใต้บรรทัดนี้
+    elevatedButtonTheme: ElevatedButtonThemeData(style: AppButtons.primary),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: AppButtons.outline),
   );
 }
